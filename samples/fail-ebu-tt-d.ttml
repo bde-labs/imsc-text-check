@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" ttp:contentProfiles="example" ttp:timeBase="smpte">
+<head><layout><region xml:id="r_px" tts:extent="1536px 216px"/></layout></head>
+<body><div><p xml:id="p_dur" dur="2s" tts:fontSize="12px">A brief message.</p></div></body>
+</tt>
