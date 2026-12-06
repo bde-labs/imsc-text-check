@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+set -eu
+python3 -B -m unittest discover -s tests -t .
+for spec in 'imsc1.3-text samples/valid-imsc13.ttml 0' 'ebu-tt-d-1.0.1 samples/valid-ebu-tt-d.ttml 0' 'imsc1.3-text samples/fail.ttml 1' 'ebu-tt-d-1.0.1 samples/fail-ebu-tt-d.ttml 1' 'imsc1.3-text samples/bad-xml.ttml 2' 'imsc1.3-text samples/doctype.ttml 2' 'imsc1.3-text samples/wrong-root.html 2'; do
+  read -r target file expected <<< "$spec"
+  status=0
+  python3 -B -m imsc_text_check --target "$target" "$file" >/dev/null 2>&1 || status=$?
+  if [ "$status" -ne "$expected" ]; then
+    printf 'Unexpected exit code %s for %s (expected %s)\n' "$status" "$file" "$expected" >&2
+    exit 1
+  fi
+done
